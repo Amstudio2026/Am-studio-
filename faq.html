@@ -686,7 +686,7 @@ if (document.getElementById("ticker")) {
     });
   }
   t.appendChild(wrap);
-  t.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) parent.postMessage({ go: PAGE[b.dataset.id] }, "*"); });
+  t.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b && PAGE[b.dataset.id]) location.href = PAGE[b.dataset.id]; });
 
 })();
 
@@ -1387,5 +1387,5 @@ const PROJECTS = [];
 })();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");
-if(/^[\w-]+\.html$/.test(h)){e.preventDefault();parent.postMessage({go:h},"*")}else if(h.charAt(0)==="#"){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView()}});</script></body>
+if(h.charAt(0)==="#"){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView()}});</script></body>
 </html>

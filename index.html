@@ -745,7 +745,7 @@ if (document.getElementById("ticker")) {
     });
   }
   t.appendChild(wrap);
-  t.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) parent.postMessage({ go: PAGE[b.dataset.id] }, "*"); });
+  t.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b && PAGE[b.dataset.id]) location.href = PAGE[b.dataset.id]; });
 
 })();
 
@@ -1979,7 +1979,7 @@ const FILM = (function () {
 })();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");
-if(/^[\w-]+\.html$/.test(h)){e.preventDefault();parent.postMessage({go:h},"*")}else if(h.charAt(0)==="#"){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView()}});</script><script>(function(){var f=document.getElementById("enqForm");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),t="Hi AM Studio! I’d like a free consultation.\nName: "+d.get("name")+"\nBusiness: "+d.get("biz")+"\nService: "+d.get("svc")+"\nMessage: "+(d.get("msg")||"-"),u="https://wa.me/918698447798?text="+encodeURIComponent(t);document.getElementById("enqStatus").textContent="Opening WhatsApp…";if(!window.open(u,"_blank","noopener"))location.href=u})})()</script>
+if(h.charAt(0)==="#"){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView()}});</script><script>(function(){var f=document.getElementById("enqForm");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),t="Hi AM Studio! I’d like a free consultation.\nName: "+d.get("name")+"\nBusiness: "+d.get("biz")+"\nService: "+d.get("svc")+"\nMessage: "+(d.get("msg")||"-"),u="https://wa.me/918698447798?text="+encodeURIComponent(t);document.getElementById("enqStatus").textContent="Opening WhatsApp…";if(!window.open(u,"_blank","noopener"))location.href=u})})()</script>
 <script>(function(){var box=document.getElementById("reels")||document.querySelector(".strip");if(!box||typeof REELS==="undefined")return;
 var items=[].slice.call(box.querySelectorAll(".reel")),vw=document.createElement("div"),last=null;
 vw.id="rview";vw.hidden=true;vw.setAttribute("role","dialog");vw.setAttribute("aria-modal","true");vw.setAttribute("aria-label","Reels viewer");

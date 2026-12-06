@@ -688,7 +688,7 @@ if (document.getElementById("ticker")) {
     });
   }
   t.appendChild(wrap);
-  t.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) parent.postMessage({ go: PAGE[b.dataset.id] }, "*"); });
+  t.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b && PAGE[b.dataset.id]) location.href = PAGE[b.dataset.id]; });
 
 })();
 
@@ -1389,7 +1389,7 @@ const PROJECTS = [];
 })();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");
-if(/^[\w-]+\.html$/.test(h)){e.preventDefault();parent.postMessage({go:h},"*")}else if(h.charAt(0)==="#"){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView()}});</script><script>(function(){var r=document.querySelector(".strip");if(!r||typeof REELS==="undefined")return;
+if(h.charAt(0)==="#"){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView()}});</script><script>(function(){var r=document.querySelector(".strip");if(!r||typeof REELS==="undefined")return;
 var cats=[];REELS.forEach(function(x){var c=x.cat||"Reels";if(cats.indexOf(c)<0)cats.push(c)});
 var items=[].slice.call(r.children);
 if(cats.length>1){var w=document.createElement("div");w.className="chips";w.setAttribute("role","group");w.setAttribute("aria-label","Filter by category");
